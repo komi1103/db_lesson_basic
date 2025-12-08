@@ -1,4 +1,4 @@
-Q1
+-- Q1
 CREATE TABLE departments(
   department_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   name VARCHAR(20)  NOT NULL,
@@ -6,10 +6,10 @@ CREATE TABLE departments(
   updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-Q2
+-- Q2
 ALTER TABLE people ADD department_id INT UNSIGNED AFTER email;
 
-Q3
+-- Q3
 departments
 INSERT INTO departments(name)
 VALUES
@@ -47,7 +47,7 @@ VALUES
 (15, 'パンツ見せてもらっても良いですか？'),
 (16, '失った物ばかり数えるな、無いものは無い。');
 
-Q4
+-- Q4
 SELECT * FROM people;
 
 UPDATE people SET department_id = 1 WHERE person_id = 1;
@@ -56,27 +56,29 @@ UPDATE people SET department_id = 3 WHERE person_id = 3;
 UPDATE people SET department_id = 4 WHERE person_id = 4;
 UPDATE people SET department_id = 5 WHERE person_id = 6;
 
-Q5
+-- Q5
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
 
-Q6
+-- Q6
 peopleテーブルからdepartment_idカラムの値が1のレコードに限定してcreated_atの値が昇順になるよう並べ替えたうえでname,email,ageカラムのみのテーブルを取得する。
 
-Q7
+-- Q7
 SELECT name FROM people WHERE gender = 1 AND age BETWEEN 40 AND 49
 UNION
 SELECT name FROM people WHERE gender = 2 AND age BETWEEN 20 AND 29;
 
-Q8
+-- Q8
 SELECT * FROM people WHERE department_id = 1 ORDER BY age;
 
-Q9
+-- Q9
 開発部に所属している女性の平均年齢を取得してください。
 SELECT AVG(age) AS average_age FROM people WHERE gender = 2 AND department_id = 2;
 
-Q10
-SELECT p.name, p.department_id, r.content
-FROM people p RIGHT OUTER JOIN reports r USING (person_id);
+-- Q10
+SELECT p.name, d.name, r.content
+FROM people p 
+JOIN departments d ON p.department_id = d.department_id
+RIGHT JOIN reports r ON p.person_id = r.person_id
 
-Q11
+-- Q11
 SELECT p.name FROM people p LEFT OUTER JOIN reports r USING (person_id) WHERE r.content IS NULL;
